@@ -4,7 +4,6 @@ artifacts:
   - contexts/python-standards.md
   - contexts/testing.md
   - contexts/agent-practices.md
-  - contexts/plane-ops.md
   skills:
   - skills/release-py-lib/
   - skills/linear-connect/
@@ -13,7 +12,6 @@ artifacts:
   - skills/file-linear-followup/
   - skills/cdc-propose/
   - skills/cdc-enhance/
-  - skills/plane-connect/
   agents:
   - agents/planner.md
   - agents/implementation-supervisor.md
