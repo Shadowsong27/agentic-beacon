@@ -13,7 +13,5 @@ artifacts:
   - skills/cdc-propose/
   - skills/cdc-enhance/
   agents:
-  - agents/planner.md
-  - agents/implementation-supervisor.md
   - agents/diligent-supervisor.md
   - agents/generic-builder.md
