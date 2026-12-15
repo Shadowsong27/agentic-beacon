@@ -762,7 +762,7 @@ class TestPer203WarehouseScopedDefault:
     def test_default_paths_none_commits_rename_with_both_sides(self, contrib_project):
         """Default mode commits a rename cleanly — old deletion + new add.
 
-        Regression for opencode-review PR #156 finding M1: enumerating dirty
+        Regression for review bot PR #156 finding M1: enumerating dirty
         paths and committing only the destination of 'R old -> new' would
         leave the old-side deletion staged. The default path uses
         'git add -A' + unrestricted commit, which captures both sides.
@@ -811,7 +811,7 @@ class TestPer203WarehouseScopedDefault:
     def test_default_paths_empty_string_rejected(self, contrib_project):
         """--paths "" must not commit the entire warehouse.
 
-        Regression for opencode-review PR#156 round 8: previously
+        Regression for review bot PR#156 round 8: previously
         normalize_relative_path("") returned "." which became the literal
         pathspec :(literal). and matched everything dirty in the warehouse.
         """
@@ -849,7 +849,7 @@ class TestPer203WarehouseScopedDefault:
     def test_default_paths_glob_pattern_rejected_not_expanded(self, contrib_project):
         """--paths '*.md' is treated as a literal filename, not a glob.
 
-        Regression for opencode-review PR#156 round 6: without :(literal)
+        Regression for review bot PR#156 round 6: without :(literal)
         pathspec magic, git would expand the glob and commit multiple files
         even though the CLI documents --paths as a single warehouse-relative
         filename. With the literal pathspec wrapping, '*.md' is looked up as
@@ -877,7 +877,7 @@ class TestPer203WarehouseScopedDefault:
     def test_default_paths_pathspec_magic_rejected_not_expanded(self, contrib_project):
         """--paths ':(glob)**/*.md' is treated as a literal filename, not pathspec magic.
 
-        Regression for opencode-review PR#156 round 6: defends against the
+        Regression for review bot PR#156 round 6: defends against the
         more explicit git-pathspec-DSL injection variant.
         """
         project, wh = contrib_project
@@ -899,7 +899,7 @@ class TestPer203WarehouseScopedDefault:
     ):
         """--paths <source-of-rename> pulls in the destination too.
 
-        Regression for opencode-review PR#156 round 5: previously only
+        Regression for review bot PR#156 round 5: previously only
         destination -> source was mapped, so passing the rename source path
         committed just the deletion and left the new file staged. The
         bidirectional rename map fixes this — passing either side captures
@@ -944,7 +944,7 @@ class TestPer203WarehouseScopedDefault:
     ):
         """--paths <dest> for a rename whose SOURCE contains ' -> '.
 
-        Regression for opencode-review PR#156 round 4: the prior parser would
+        Regression for review bot PR#156 round 4: the prior parser would
         split on the ' -> ' substring inside the source path, producing the
         wrong source name and leaving the actual source's deletion staged.
         The -z parser handles this correctly.
@@ -1006,7 +1006,7 @@ class TestPer203WarehouseScopedDefault:
     def test_default_paths_rename_with_spaces_commits_both_sides(self, contrib_project):
         """--paths <dest-with-spaces> for a rename auto-expands source path.
 
-        Regression for opencode-review PR#156 round 3: porcelain quotes paths
+        Regression for review bot PR#156 round 3: porcelain quotes paths
         containing whitespace (e.g. ``"contexts/new name.md"``), so the dict
         lookup in _expand_rename_sources must unquote them before matching
         against the user's unquoted --paths argument. Without unquoting, the
@@ -1078,7 +1078,7 @@ class TestPer203WarehouseScopedDefault:
     ):
         """--paths <dest> for a rename auto-expands to include the source.
 
-        Regression for opencode-review PR#156 round 2: previously, passing
+        Regression for review bot PR#156 round 2: previously, passing
         the destination of a git mv via --paths committed the new file but
         left the old-side deletion staged. _expand_rename_sources() now
         transparently includes the source path so the commit is atomic.
@@ -1131,7 +1131,7 @@ class TestPer203WarehouseScopedDefault:
     def test_default_paths_none_handles_filename_with_arrow(self, contrib_project):
         """Default mode commits a file literally named 'a -> b.md' without misparsing.
 
-        Regression for opencode-review PR #156 finding M2: the previous
+        Regression for review bot PR #156 finding M2: the previous
         path-enumeration code would treat ' -> ' as a rename separator and
         produce the wrong pathspec, leaving the real file uncommitted.
         Switching the default to 'git add -A' sidesteps the parsing entirely.

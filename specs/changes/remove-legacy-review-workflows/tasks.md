@@ -32,8 +32,8 @@ The `testing` context has the full rules. It wins over any other test instructio
 <!-- opsx:phase-summary:1:end -->
 
 
-- [ ] 1.1 Delete `.github/workflows/opencode-review.yml` (proposal; design D1)
-- [ ] 1.2 Delete `.github/opencode-pr-review-prompt.md` (design D1)
+- [x] 1.1 Delete `.github/workflows/opencode-review.yml` (proposal; design D1)
+- [x] 1.2 Delete `.github/opencode-pr-review-prompt.md` (design D1)
 
 ## 2. Fix docs and comments
 
@@ -45,17 +45,17 @@ The `testing` context has the full rules. It wins over any other test instructio
 <!-- opsx:phase-summary:2:end -->
 
 
-- [ ] 2.1 Remove the `## CI Bot Configuration` section and its trailing `---` separator
+- [x] 2.1 Remove the `## CI Bot Configuration` section and its trailing `---` separator
       from `AGENTS.md`, leaving one separator between the neighbouring sections (design D2)
-- [ ] 2.2 In `docs/contributing/contribution-workflow.md`, rewrite the "Opening a PR" review
+- [x] 2.2 In `docs/contributing/contribution-workflow.md`, rewrite the "Opening a PR" review
       bullet and the `## Review Bot` section to name the Conductor internal PR review
       service, with no reference to either workflow, the prompt file or the
       `<!-- pi-pr-review -->` marker (design D3)
-- [ ] 2.3 Reword "opencode-review" to "review bot" in the docstrings of
+- [x] 2.3 Reword "opencode-review" to "review bot" in the docstrings of
       `libs/beacon/tests/unit/data/skills/contribute_warehouse/test_summarize_changes.py`,
       `libs/beacon/tests/unit/domains/warehouse/test_lint.py` and
       `libs/beacon/tests/unit/warehouse/test_contribute.py`, keeping the PR and finding ids (design D4)
-- [ ] 2.4 Reword the same mention in `openspec/changes/fix-docs-adopt-does-not-auto-sync/proposal.md`
+- [x] 2.4 Reword the same mention in `openspec/changes/fix-docs-adopt-does-not-auto-sync/proposal.md`
       and `openspec/changes/warehouse-lint-cli-for-ci/design.md` (design D4)
 
 ## 3. Verify
@@ -68,14 +68,14 @@ The `testing` context has the full rules. It wins over any other test instructio
 <!-- opsx:phase-summary:3:end -->
 
 
-- [ ] 3.1 Run `git grep -n -i -E "pi-pr-review|opencode-review|opencode-pr-review|OPENCODE_REVIEW" -- . ':!specs/'`
+- [x] 3.1 Run `git grep -n -i -E "pi-pr-review|opencode-review|opencode-pr-review|OPENCODE_REVIEW" -- . ':!specs/'`
       and confirm it prints nothing (design Goals, R1)
 <!-- opsx:tdd:3.1:begin -->
   - **Input**: git grep -n -i -E "pi-pr-review|opencode-review|opencode-pr-review|OPENCODE_REVIEW" -- . ':!specs/'
   - **Expected Output**: No output; git grep exits 1 (no match).
   - **Validation**: Zero matching lines.
 <!-- opsx:tdd:3.1:end -->
-- [ ] 3.2 Run `pytest -m "not integration"` from the repo root and confirm it passes
+- [x] 3.2 Run `pytest -m "not integration"` from the repo root and confirm it passes
 <!-- opsx:tdd:3.2:begin -->
   - **Input**: pytest -m "not integration" (from the repo root)
   - **Expected Output**: Exit code 0, zero failures.
