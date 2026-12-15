@@ -1,6 +1,6 @@
 # fix-docs-adopt-does-not-auto-sync
 
-> **Note on the title:** this change was originally framed as "adopt does not auto-sync" based on the message printed by `libs/beacon/src/beacon/cli/adoption.py:122` in non-interactive mode. The opencode-review bot correctly pointed out (round 2 of PR #134) that this framing is wrong for the interactive TUI flow, which DOES auto-sync via `commit_session`. The change has been refined accordingly — see "What Changes" and "Acceptance Criteria" below. The title is preserved for traceability, but the corrected scope is "make the adopt-sync relationship correct in both directions: TUI auto-syncs, non-interactive does not."
+> **Note on the title:** this change was originally framed as "adopt does not auto-sync" based on the message printed by `libs/beacon/src/beacon/cli/adoption.py:122` in non-interactive mode. The review bot correctly pointed out (round 2 of PR #134) that this framing is wrong for the interactive TUI flow, which DOES auto-sync via `commit_session`. The change has been refined accordingly — see "What Changes" and "Acceptance Criteria" below. The title is preserved for traceability, but the corrected scope is "make the adopt-sync relationship correct in both directions: TUI auto-syncs, non-interactive does not."
 
 ## Why
 

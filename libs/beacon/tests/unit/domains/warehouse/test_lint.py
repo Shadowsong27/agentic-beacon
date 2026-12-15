@@ -468,7 +468,7 @@ class TestLintAgentManifest:
     def test_unparseable_yaml_produces_finding_on_agents_yaml(self, tmp_path):
         """TC2/6.7: agents.yaml has YAML syntax error → ONE finding scoped to agents/agents.yaml.
 
-        Regression for opencode-review PR144 round-4 #M1: load_agent_manifest
+        Regression for review bot PR144 round-4 #M1: load_agent_manifest
         formats parse failures as a multi-line message
         ("<error>\\n...continuation lines...\\nSee <migration-url> ...").
         These newlines are continuation lines, NOT per-defect separators, so
@@ -529,7 +529,7 @@ class TestLintAgentManifest:
         )
 
     def test_extract_path_recognises_quoted_agent_name(self):
-        """Regression for opencode-review PR144 round-3 #M2.
+        """Regression for review bot PR144 round-3 #M2.
 
         validate_declared_skills emits messages of the form
             "Agent 'foo' declares skill 'bar' but ..."
@@ -585,7 +585,7 @@ class TestLintAgentManifest:
         assert "agents/bar.md" in paths
 
     def test_orchestrator_does_not_double_report_manifest_defects(self, tmp_path):
-        """Regression for opencode-review #PR144-M1.
+        """Regression for review bot #PR144-M1.
 
         WarehouseValidator.validate(...) used to run agent-manifest validators
         too, so the orchestrator emitted both:
@@ -628,7 +628,7 @@ class TestLintAgentManifest:
         )
 
     def test_malformed_manifest_does_not_suppress_frontmatter_clean(self, tmp_path):
-        """Regression for opencode-review #PR144-M2.
+        """Regression for review bot #PR144-M2.
 
         When load_agent_manifest() raises (e.g. unparseable agents.yaml), the
         previous implementation returned early from _lint_agent_manifest,
@@ -1341,7 +1341,7 @@ class TestPrintLintReport:
         assert "Found 1 error(s) and 1 warning(s) across 2 file(s)." in output
 
     def test_rich_markup_in_finding_is_escaped(self):
-        """Regression for opencode-review PR144 round-5 #L1.
+        """Regression for review bot PR144 round-5 #L1.
 
         artifact_path and finding.message come from warehouse files and link
         text. Rich would otherwise interpret '[' / ']' as markup tags and
@@ -1427,7 +1427,7 @@ class TestWarehouseLintCommand:
         assert result.exit_code != 0
 
     def test_missing_path_produces_lint_finding_not_click_usage_exit(self, tmp_path):
-        """Regression for opencode-review #PR144-L1.
+        """Regression for review bot #PR144-L1.
 
         click.Path(exists=True) used to make `abc warehouse lint <missing>`
         fail with Click usage exit 2 instead of routing through lint_warehouse

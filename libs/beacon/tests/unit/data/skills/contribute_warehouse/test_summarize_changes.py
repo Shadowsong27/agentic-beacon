@@ -993,7 +993,7 @@ class TestWarehouseScopedDefault:
     def test_summarize_all_handles_filename_with_arrow_literal(self, tmp_path):
         """File literally named 'notes/a -> b.md' is not misparsed as a rename.
 
-        Regression for opencode-review PR #156 finding M2: the ' -> ' substring
+        Regression for review bot PR #156 finding M2: the ' -> ' substring
         must not trigger rename-style splitting on non-R/C status codes.
         """
         warehouse = _make_git_warehouse(tmp_path)
@@ -1022,7 +1022,7 @@ class TestWarehouseScopedDefault:
     def test_summarize_all_rename_with_arrow_in_source_path(self, tmp_path):
         """Rename where the SOURCE path contains ' -> ' is parsed correctly.
 
-        Regression for opencode-review PR#156 round 4: the previous
+        Regression for review bot PR#156 round 4: the previous
         ' -> '-split-based parser would split on the substring inside the
         source path, mapping the rename incorrectly. The -z parser is
         immune.
@@ -1076,7 +1076,7 @@ class TestWarehouseScopedDefault:
     def test_summarize_all_untracked_file_has_synthetic_diff_stat(self, tmp_path):
         """Brand-new untracked files get a synthesized 'new file, N insertions' stat.
 
-        Regression for opencode-review PR#156 round 8: PER-202 made
+        Regression for review bot PR#156 round 8: PER-202 made
         untracked files a default summarizer case, but git diff --stat
         returns nothing for ?? entries. The triage UI now gets a
         line-count summary instead of an empty string.
