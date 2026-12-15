@@ -99,7 +99,8 @@ Before opening a PR, verify:
 
 Conductor's internal PR review service reviews each PR automatically, and its findings
 should be addressed before requesting human review. No review workflow lives in this
-repository.
+repository. The reviewer loads the repo-specific review rules from
+`.github/opencode-pr-review-prompt.md`, so keep that file.
 
 ---
 
