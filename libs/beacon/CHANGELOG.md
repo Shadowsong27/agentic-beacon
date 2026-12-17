@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.0.1](https://github.com/Shadowsong27/agentic-beacon/compare/agentic-beacon@v4.0.0...agentic-beacon@v4.0.1) (2026-12-17)
+
+
+### CI/CD
+
+* remove legacy opencode-review workflow and references ([6f3a310](https://github.com/Shadowsong27/agentic-beacon/commit/6f3a310e1be31b4fcb7e488cc400e5bcdea643b7))
+* remove legacy opencode-review workflow and references (HARN-3680) ([8f4f6f1](https://github.com/Shadowsong27/agentic-beacon/commit/8f4f6f1b4f89896c6d53003d01437eec547ed4f1))
+
 ## [4.0.0](https://github.com/Shadowsong27/agentic-beacon/compare/agentic-beacon@v3.8.0...agentic-beacon@v4.0.0) (2026-11-03)
 
 
