@@ -10,9 +10,33 @@
   <a href="https://github.com/Shadowsong27/agentic-beacon/blob/main/LICENSE"><img src="https://img.shields.io/github/license/Shadowsong27/agentic-beacon" alt="License: MIT" /></a>
   <a href="https://pypi.org/project/agentic-beacon/"><img src="https://img.shields.io/pypi/pyversions/agentic-beacon" alt="Python Version" /></a>
   <a href="https://github.com/Shadowsong27/agentic-beacon/stargazers"><img src="https://img.shields.io/github/stars/Shadowsong27/agentic-beacon" alt="GitHub Stars" /></a>
-  <a href="https://github.com/Shadowsong27/agentic-beacon/pulls"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs Welcome" /></a>
+  <img src="https://img.shields.io/badge/status-deprecated-orange.svg" alt="Status: Deprecated" />
   <a href="https://shadowsong27.github.io/agentic-beacon/"><img src="https://img.shields.io/badge/docs-online-blue.svg" alt="Documentation" /></a>
 </p>
+
+> [!WARNING]
+> **Status: Deprecated & Archived (December 2026)**
+>
+> `agentic-beacon` is no longer actively maintained and this repository is being archived. Existing releases on PyPI remain available under the MIT license, and any warehouse you built with Beacon is just plain Markdown and Git — nothing is locked in.
+
+## Why Beacon Is Being Deprecated
+
+2026 brought a tremendous shift in how agentic engineering actually works in practice. Relying on 100% interactive, foreground coding sessions is no longer the most effective way to build software. Increasingly, the real leverage comes from background, autonomous, and multi-agent / swarm workflows running across isolated workspaces and hosts.
+
+`agentic-beacon` was originally designed around a human-centric CLI model: a developer manually adopting artifacts, syncing per-repo symlinks, and statically preloading context into local agent configs. In a background/swarm world, that model turns from a convenience into friction and a blocker — static preloading bloats every run's context window, local symlink wiring complicates isolated workspaces, and human-driven sync steps sit in the wrong layer of the stack.
+
+What *has* proven genuinely valuable is the **knowledge base itself** — the accumulated architecture notes, engineering conventions, and reusable skills. That knowledge is worth preserving and investing in; the delivery mechanism just needs to evolve.
+
+## Where Things Are Heading
+
+For my own setup (at least for the near-term future), I am dissolving Beacon's responsibilities into agent-native primitives rather than a human-centric CLI:
+
+- **Native MCP knowledge retrieval:** an internal knowledge service that agents query on demand over MCP, instead of statically preloading files into every repo and session.
+- **Direct skill registry integration:** a git-backed skill registry wired straight into a personal agent orchestration system, binding and materializing only the skills a given agent or project actually needs at launch time.
+
+Thank you to everyone who tried, starred, or contributed to `agentic-beacon` along the way. Feel free to fork the repo or keep using your existing warehouse Markdown however fits your workflow best.
+
+---
 
 **The package manager for AI coding agents. Centrally manage and distribute contexts, knowledge, and skills across your team — with native support for Claude Code and OpenCode.**
 
